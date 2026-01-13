@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duru & Efe | Sonsuzluk</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@200;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff4d6d;
+            --secondary: #ff85a1;
+            --bg: #fff5f7;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* GİRİŞ EKRANI (Müzik Sorununu Çözer) */
+        #overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: white;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: 1s ease-out;
+        }
+
+        .start-btn {
+            padding: 20px 40px;
+            font-size: 1.5rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Dancing Script', cursive;
+            box-shadow: 0 10px 20px rgba(255, 77, 109, 0.3);
+        }
+
+        /* HERO ALANI */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7)), url('profil.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 6rem;
+            color: var(--primary);
+            margin: 0;
+            filter: drop-shadow(2px 2px 5px rgba(0,0,0,0.1));
+        }
+
+        .typewriter {
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+            margin-top: 10px;
+            color: #555;
+            min-height: 1.5em;
+        }
+
+        /* SAYAÇ KARTI */
+        .timer-wrap {
+            padding: 100px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .timer-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(15px);
+            border-radius: 40px;
+            padding: 50px;
+            width: 90%;
+            max-width: 1000px;
+            box-shadow: 0 20px 50px rgba(255, 77, 109, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            text-align: center;
+        }
+
+        .timer-display {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .t-box span {
+            display: block;
+            font-size: 3rem;
+            font-weight: 200;
+            color: var(--primary);
+        }
+
+        .t-box label { font-size: 0.8rem; color: #999; text-transform: uppercase; }
+
+        /* GALERİ */
+        .gallery {
+            padding: 50px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .photo-frame {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            height: 400px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: 0.5s;
+        }
+
+        .photo-frame img {
+            width: 100%; height: 100%; object-fit: cover; transition: 0.5s;
+        }
+
+        .photo-frame:hover img { transform: scale(1.1); }
+
+        .photo-desc {
+            position: absolute;
+            bottom: 0; left: 0; width: 100%;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            color: white; padding: 20px; box-sizing: border-box;
+            opacity: 0; transition: 0.5s;
+        }
+
+        .photo-frame:hover .photo-desc { opacity: 1; }
+
+        /* MÜZİK NOTASI ANİMASYONU */
+        .music-note {
+            position: fixed;
+            bottom: 20px; right: 20px;
+            font-size: 2rem; color: var(--primary);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.5; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        footer { padding: 50px; text-align: center; color: var(--secondary); font-weight: 200; }
+    </style>
+</head>
+<body>
+
+    <div id="overlay">
+        <h2 style="font-family: 'Dancing Script'; font-size: 2.5rem; margin-bottom: 20px;">Duru'nun Hikayesi Başlıyor...</h2>
+        <button class="start-btn" onclick="startApp()">Sürprizi Aç ❤️</button>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="sarki.mp3" type="audio/mpeg">
+    </audio>
+
+    <section class="hero">
+        <h1 id="title">Duru</h1>
+        <div class="typewriter" id="typedText"></div>
+    </section>
+
+    <div class="timer-wrap">
+        <div class="timer-card">
+            <h2 style="font-family: 'Dancing Script'; font-size: 3rem; color: var(--primary);">Tanıştığımız Günden Bugüne...</h2>
+            <div class="timer-display">
+                <div class="t-box"><span id="d">0</span><label>Gün</label></div>
+                <div class="t-box"><span id="h">0</span><label>Saat</label></div>
+                <div class="t-box"><span id="m">0</span><label>Dakika</label></div>
+                <div class="t-box"><span id="s">0</span><label>Saniye</label></div>
+            </div>
+            <p style="margin-top: 30px; font-style: italic; opacity: 0.7;">Seninle geçen her saniye, ömre bedel.</p>
+        </div>
+    </div>
+
+    <div class="gallery">
+        <div class="photo-frame">
+            <img src="1.jpg" onerror="this.src='https://via.placeholder.com/400x600?text=Foto+1'">
+            <div class="photo-desc">En sevdiğim fotoğrafın gözlüklü halini sevmiyosun ama ben aşığım...</div>
+        </div>
+        <div class="photo-frame">
+            <img src="2.jpg" onerror="this.src='https://via.placeholder.com/400x600?text=Foto+2'">
+            <div class="photo-desc">En komik fotoğrafın.</div>
+        </div>
+        <div class="photo-frame">
+            <img src="3.jpg" onerror="this.src='https://via.placeholder.com/400x600?text=Foto+3'">
+            <div class="photo-desc">Ölene kadar benlesin kral yapcakbişeyyok.</div>
+        </div>
+    </div>
+
+    <div class="music-note">♫</div>
+
+    <footer>Seni Seviyorum &bull; 2026</footer>
+
+    <script>
+        // UYGULAMAYI BAŞLAT (Müzik + Animasyon)
+        function startApp() {
+            document.getElementById('overlay').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('overlay').style.display = 'none';
+                document.getElementById('bgMusic').play();
+                startTypewriter();
+            }, 1000);
+        }
+
+        // SAYAÇ (8 Kasım 2025 23:02)
+        const start = new Date("November 8, 2025 23:02:00").getTime();
+        setInterval(() => {
+            const now = new Date().getTime();
+            const diff = now - start;
+            document.getElementById('d').innerText = Math.floor(diff / 86400000);
+            document.getElementById('h').innerText = Math.floor((diff % 86400000) / 3600000);
+            document.getElementById('m').innerText = Math.floor((diff % 3600000) / 60000);
+            document.getElementById('s').innerText = Math.floor((diff % 60000) / 1000);
+        }, 1000);
+
+        // YAZI YAZMA EFEKTİ
+        const text = "Hayatımın en güzel hikayesi seninle başladı...";
+        let i = 0;
+        function startTypewriter() {
+            if (i < text.length) {
+                document.getElementById("typedText").innerHTML += text.charAt(i);
+                i++;
+                setTimeout(startTypewriter, 100);
+            }
+        }
+    </script>
+</body>
+</html>
